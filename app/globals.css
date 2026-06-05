@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+/* MotherDuck design tokens (MASTER §6) */
+@theme {
+  --color-cream-paper: #f4efea;
+  --color-frost-white: #ffffff;
+  --color-chalk-gray: #f8f8f7;
+  --color-ice-wash: #ebf9ff;
+  --color-notebook-pale: #f9fbe7;
+  --color-charcoal-ink: #383838;
+  --color-pencil-gray: #a1a1a1;
+  --color-graphite: #818181;
+  --color-sky-crayon: #6fc2ff;
+  --color-canary-banner: #ffde00;
+  --color-duck-bill-orange: #ff9538;
+  --color-wet-cement: #54b4de;
+
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body {
+  background-color: var(--color-cream-paper);
+  color: var(--color-charcoal-ink);
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+#__next,
+body > div {
+  height: 100%;
+}
+
+/* MotherDuck utility shadows and button press effect (MASTER §6) */
+.shadow-motherduck {
+  box-shadow: -6px 6px 0px 0px #383838;
+}
+
+.btn-motherduck {
+  border: 1.5px solid #383838;
+  border-radius: 2px;
+  background-color: #ffffff;
+  color: #383838;
+  box-shadow: -6px 6px 0px 0px #383838;
+  transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  letter-spacing: 0.02em;
+}
+
+.btn-motherduck:hover {
+  transform: translate(3px, 3px);
+  box-shadow: -3px 3px 0px 0px #383838;
+}
+
+.btn-motherduck:active {
+  transform: translate(6px, 6px);
+  box-shadow: 0px 0px 0px 0px #383838;
+}
+
+.btn-primary-motherduck {
+  background-color: #6fc2ff;
+  color: #383838;
+}
+
+.btn-motherduck:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: -6px 6px 0px 0px #383838;
+}
+
+.panel-motherduck {
+  background-color: #ffffff;
+  border: 1.5px solid #383838;
+  border-radius: 2px;
+}
+
+.divider-motherduck {
+  background-color: #818181;
+  height: 1.5px;
+}
+
+/* Resize handle hover state */
+.resize-handle {
+  position: relative;
+  background-color: transparent;
+  transition: background-color 120ms ease-out;
+  flex-shrink: 0;
+}
+
+.resize-handle:hover,
+.resize-handle.is-dragging {
+  background-color: #6fc2ff;
+}
+
+.resize-handle.col {
+  width: 6px;
+  cursor: col-resize;
+}
+
+.resize-handle.row {
+  height: 6px;
+  cursor: row-resize;
+}
+
+/* Smooth carousel slide-down/up (MASTER Phase 1 §C.3) */
+.carousel-collapsed {
+  height: 48px;
+  transition: height 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.carousel-expanded {
+  height: 168px;
+  transition: height 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Material ink-ripple effect */
+.btn-motherduck, button, .carousel-slide-item, .source-item-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-motherduck::after, button::after, .carousel-slide-item::after, .source-item-container::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  background: rgba(111, 194, 255, 0.5); /* sky-crayon ripple */
+  opacity: 0;
+  border-radius: 100%;
+  transform: scale(1) translate(-50%, -50%);
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+
+.btn-motherduck:active::after, button:active::after, .carousel-slide-item:active::after, .source-item-container:active::after {
+  transform: scale(20) translate(-50%, -50%);
+  opacity: 1;
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.panel-motherduck {
+  background-color: #ffffff;
+  border: 1.5px solid #383838;
+  border-radius: 2px;
+  transition: width 150ms ease-out; /* Smooth sidebar collapse/resize */
+}
+
+/* iframe blur transitions */
+.iframe-preview-container {
+  transition: filter 150ms ease-in-out;
+}
+.iframe-preview-container.blur-out {
+  filter: blur(4px);
+}
+.iframe-preview-container.blur-in {
+  filter: blur(0px);
+}

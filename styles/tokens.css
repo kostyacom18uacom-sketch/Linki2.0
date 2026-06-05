@@ -1,0 +1,18 @@
+/* Phase 1 placeholder. The full MotherDuck token table is mirrored into
+   @theme in app/globals.css so it is available to Tailwind utilities. This
+   file will hold the parallel CSS-variable declaration once we want to expose
+   tokens to non-Tailwind contexts (e.g. the iframe banner runtime). */
+:root {
+  --color-cream-paper: #f4efea;
+  --color-frost-white: #ffffff;
+  --color-chalk-gray: #f8f8f7;
+  --color-ice-wash: #ebf9ff;
+  --color-notebook-pale: #f9fbe7;
+  --color-charcoal-ink: #383838;
+  --color-pencil-gray: #a1a1a1;
+  --color-graphite: #818181;
+  --color-sky-crayon: #6fc2ff;
+  --color-canary-banner: #ffde00;
+  --color-duck-bill-orange: #ff9538;
+  --color-wet-cement: #54b4de;
+}
